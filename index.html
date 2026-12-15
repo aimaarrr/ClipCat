@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CLIPCAT Desktop</title>
+<meta name="description" content="CLIPCAT: asistente de portapapeles con IA para Windows.">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D16;--bg2:#0F1120;--card:#171A2B;--line:#2A2E48;--text:#F1F2FA;--muted:#9AA0BD;--or:#7C5CFF;--or2:#B9A6FF;--ink:#FFFFFF;--glow:rgba(124,92,255,.16);--disp:'Poppins','Segoe UI',sans-serif;--body:'Lato',system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F6F5FF;--bg2:#EEECFB;--card:#FFFFFF;--line:#DAD6F3;--text:#14142B;--muted:#5A5F80;--or:#6A47F0;--or2:#5B3FD6;--glow:rgba(106,71,240,.12)}}
+:root[data-theme="light"]{--bg:#F6F5FF;--bg2:#EEECFB;--card:#FFFFFF;--line:#DAD6F3;--text:#14142B;--muted:#5A5F80;--or:#6A47F0;--or2:#5B3FD6;--glow:rgba(106,71,240,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,.brand{font-family:var(--disp);font-weight:400;margin:0}
+section{padding:72px 0}
+.eyebrow{color:var(--or2);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(28px,4.5vw,40px);margin:8px 0 12px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 32px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left)))}
+.bar{display:flex;align-items:center;gap:14px;height:60px;max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+.brand{font-size:21px;letter-spacing:.14em;display:flex;align-items:center;gap:10px;text-decoration:none}.brand b{color:var(--or);font-weight:400}
+nav{display:flex;gap:18px;margin-left:auto}nav a{font-size:14px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
+.tools{display:flex;gap:8px}
+.btn{font:700 14px var(--body);border-radius:10px;padding:10px 18px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--or)}.btn.p{background:var(--or);border-color:var(--or);color:var(--ink)}.btn.p:hover{filter:brightness(1.08)}
+.btn.s{padding:6px 11px;font-size:13px}
+@media(max-width:760px){nav{display:none}.tools{margin-left:auto}}
+.hero{padding:76px 0 48px;text-align:center;background:radial-gradient(60% 50% at 50% 0,var(--glow),transparent)}
+.hero h1{font-size:clamp(40px,8vw,76px);line-height:1.05;letter-spacing:.02em}.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{color:var(--muted);max-width:560px;margin:18px auto 28px;font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+kbd{font:700 13px var(--body);background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:4px 10px}
+.keys{margin-top:26px;display:flex;gap:8px;justify-content:center;align-items:center;color:var(--muted);flex-wrap:wrap;font-size:14px}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+/* app mockup */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.app{background:#0B0D16;color:#F1F2FA;border:1px solid #2A2E48;border-radius:14px;overflow:hidden;width:100%;max-width:400px;margin:0 auto;box-shadow:0 30px 80px -30px #000,0 0 60px var(--glow)}
+.app .ban{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(90deg,#1B1442,#0B0D16)}
+.app .ban .brand{font-size:19px;letter-spacing:.16em;flex:1}.app .ban small{display:block;font:700 8px var(--body);letter-spacing:.3em;color:#B9A6FF;margin-top:-4px}
+.pill{border:1px solid #4B3A9A;color:#B9A6FF;background:#1E1A3A;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700}
+.app .body{padding:10px;display:grid;gap:8px}
+.crd{background:#171A2B;border:1px solid #2A2E48;border-radius:12px;padding:9px 10px}
+.ct{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:15px;margin-bottom:6px}
+.n{width:20px;height:20px;border-radius:50%;background:#1E1A3A;border:1px solid #7C5CFF;color:#B9A6FF;font:700 11px var(--body);display:grid;place-items:center}
+.tx{width:100%;height:72px;resize:none;background:#0F1120;color:#F1F2FA;border:1px solid #2A2E48;border-radius:8px;padding:8px;font:13px/1.4 var(--body)}
+.tx:focus{outline:1px solid #7C5CFF}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font:700 11px var(--body);color:#F1F2FA;background:#1B1F36;border:1px solid #2F3452;border-radius:8px;padding:4px 9px;cursor:pointer}.chip:hover{border-color:#7C5CFF}.chip.on{background:#7C5CFF;color:#FFFFFF;border-color:#7C5CFF}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tile{background:#171A2B;border:1px solid #2F3452;border-radius:10px;color:#F1F2FA;font:700 11px var(--body);padding:8px 2px;cursor:pointer;display:grid;gap:4px;justify-items:center}
+.tile i{font-style:normal;width:26px;height:26px;border-radius:7px;background:#1E1A3A;color:#B9A6FF;display:grid;place-items:center;font-size:14px}
+.tile:hover,.tile.on{border-color:#7C5CFF;background:#2A2452}
+.lang{display:flex;align-items:center;gap:6px;font-size:11px;color:#9AA0BD;margin-bottom:6px}.lang select{background:#0F1120;color:#F1F2FA;border:1px solid #2F3452;border-radius:7px;padding:3px 6px;font:12px var(--body)}
+.out{min-height:72px;background:#0F1120;border:1px solid #2A2E48;border-radius:8px;padding:8px;font-size:13px;line-height:1.4;white-space:pre-wrap}
+.foot{display:flex;justify-content:space-between;font-size:10px;color:#9AA0BD;padding:0 4px}
+.side h3{font-size:24px;margin-bottom:10px}.side p{color:var(--muted)}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tag{font-size:12px;color:var(--or2);border:1px dashed var(--or);border-radius:8px;padding:6px 10px;margin-top:8px;display:inline-block}
+/* cards */
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--or);transform:translateY(-2px)}
+.card h3{font-size:20px;margin:6px 0 6px}.card p{margin:0;color:var(--muted);font-size:15px}
+.num{width:34px;height:34px;border-radius:50%;border:1px solid var(--or);color:var(--or2);display:grid;place-items:center;font:700 14px var(--body);background:var(--glow)}
+.ico{font-size:24px}
+/* film */
+.film{background:#0B0D16;color:#F1F2FA;border:1px solid #2A2E48;border-radius:18px;overflow:hidden}
+.stage{position:relative;height:300px;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(70% 90% at 50% 100%,rgba(124,92,255,.18),transparent)}
+.scene{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;padding:24px;opacity:0;transition:opacity .5s}.scene.on{opacity:1}
+.scene h3{font-size:clamp(22px,4vw,34px)}.scene p{margin:0;color:#9AA0BD;max-width:480px}
+.scene .big{font-size:48px}
+.ctrl{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #2A2E48}
+.dots{display:flex;gap:8px;margin-left:auto}.dot{width:10px;height:10px;border-radius:50%;background:#3A3F63;border:0;cursor:pointer;padding:0}.dot.on{background:#7C5CFF}
+.bartrack{height:3px;background:#2A2E48}.bartrack i{display:block;height:100%;background:#7C5CFF;width:0}
+/* table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}tr:last-child td{border:0}th{font-family:var(--disp);font-weight:400;font-size:18px}td:first-child{color:var(--muted)}
+pre{background:#0B0D16;color:#F1F2FA;border:1px solid #2A2E48;border-radius:14px;padding:18px;overflow-x:auto;font:13.5px/1.7 ui-monospace,Consolas,monospace;margin:0}
+pre .c{color:#8A90B0}
+.codebox{position:relative}.codebox .btn{position:absolute;top:10px;right:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--or)}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+.final{text-align:center;background:radial-gradient(60% 80% at 50% 100%,var(--glow),transparent)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer small{display:block;margin-top:6px;font-size:12px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
+<symbol id="cat" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0B0D16"/><path d="M5 3.8 9.6 7Q12 6.3 14.4 7L19 3.8C19.9 8 20.6 10.6 20.4 13.2 20 17.6 16.4 20.6 12 20.6S4 17.6 3.6 13.2C3.4 10.6 4.1 8 5 3.8Z" fill="url(#cg)"/><path d="M6.2 6 8.6 7.6 6 8.8ZM17.8 6 15.4 7.6 18 8.8Z" fill="#5B3FD6"/><path d="M6.8 13.4A1.7 1.7 0 0 1 10.2 13.4M13.8 13.4A1.7 1.7 0 0 1 17.2 13.4" fill="none" stroke="#0B0D16" stroke-width="1.1" stroke-linecap="round"/><path d="M3 15.6 7.6 15.2M3.4 17.6 7.8 16.6M21 15.6 16.4 15.2M20.6 17.6 16.2 16.6" stroke="#EDE9FE" stroke-width=".5" stroke-linecap="round"/><path d="M12 14.2 13 15.6 12 17 11 15.6Z" fill="#EDE9FE"/><rect x="10" y="4.6" width="4" height="2.8" rx="1" fill="#EDE9FE"/><path d="M11 6H13" stroke="#5B3FD6" stroke-width=".6"/></symbol></defs></svg>
+
+<header><div class="bar">
+<a class="brand" href="#top"><svg width="32" height="32"><use href="#cat"/></svg><span>CLIP<b>CAT</b></span></a>
+<nav><a href="#demo" data-es="Demo" data-en="Demo">Demo</a><a href="#como" data-es="Cómo funciona" data-en="How it works">Cómo funciona</a><a href="#accion" data-es="En acción" data-en="In action">En acción</a><a href="#funciones" data-es="Funciones" data-en="Features">Funciones</a><a href="#instalar" data-es="Instalar" data-en="Install">Instalar</a><a href="#faq">FAQ</a></nav>
+<div class="tools"><button class="btn s" id="lang" aria-label="Idioma">EN</button><button class="btn s" id="theme" aria-label="Tema">☀</button><a class="btn s p" href="https://github.com/aimaarrr/ClipCat" target="_blank" rel="noopener">GitHub</a></div>
+</div></header>
+
+<main class="wrap" id="top">
+<div class="hero"><div class="reveal">
+<div class="eyebrow" data-es="Asistente de portapapeles con IA · Windows" data-en="AI clipboard assistant · Windows">Asistente de portapapeles con IA · Windows</div>
+<h1 data-es="Copia. Pulsa. <em>Transforma.</em>" data-en="Copy. Press. <em>Transform.</em>">Copia. Pulsa. <em>Transforma.</em></h1>
+<p data-es="CLIPCAT vive junto al reloj. Con un atajo traduce, resume, corrige o mejora cualquier texto que hayas copiado, con la IA que tú elijas." data-en="CLIPCAT lives next to your clock. One shortcut translates, summarizes, fixes or improves any text you copied, with the AI you choose.">CLIPCAT vive junto al reloj. Con un atajo traduce, resume, corrige o mejora cualquier texto que hayas copiado, con la IA que tú elijas.</p>
+<div class="cta"><a class="btn p" href="#demo" data-es="Probar la demo" data-en="Try the demo">Probar la demo</a><a class="btn" href="https://github.com/aimaarrr/ClipCat" target="_blank" rel="noopener" data-es="Ver el código en GitHub" data-en="View code on GitHub">Ver el código en GitHub</a></div>
+<div class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Espacio</kbd><span data-es="abre CLIPCAT desde cualquier programa" data-en="opens CLIPCAT from any app">abre CLIPCAT desde cualquier programa</span></div>
+<div class="note" data-es="Proyecto de código abierto en desarrollo. Aún no hay instalador .exe: se ejecuta con Python (ver Instalar)." data-en="Open-source project in development. No .exe installer yet: it runs with Python (see Install).">Proyecto de código abierto en desarrollo. Aún no hay instalador .exe: se ejecuta con Python (ver Instalar).</div>
+</div></div>
+
+<section id="demo"><div class="demo">
+<div class="side reveal"><div class="eyebrow" data-es="Demo interactiva" data-en="Interactive demo">Demo interactiva</div>
+<h3 data-es="Pruébala aquí mismo" data-en="Try it right here">Pruébala aquí mismo</h3>
+<p data-es="Esta es una réplica de la ventana real. Elige un texto de ejemplo y una herramienta." data-en="This is a replica of the real window. Pick a sample text and a tool.">Esta es una réplica de la ventana real. Elige un texto de ejemplo y una herramienta.</p>
+<div class="samples" id="samples"></div>
+<span class="tag" data-es="Los resultados son ejemplos escritos de antemano. En la app real los genera tu IA." data-en="Results are pre-written examples. In the real app your AI generates them.">Los resultados son ejemplos escritos de antemano. En la app real los genera tu IA.</span></div>
+<div class="app reveal" aria-label="Réplica de CLIPCAT">
+<div class="ban"><svg width="36" height="36"><use href="#cat"/></svg><div><div class="brand">CLIP<b>CAT</b></div><small>INTELLIGENT CLIPBOARD</small></div><span style="flex:1"></span><span class="pill">ChatGPT</span></div>
+<div class="body">
+<div class="crd"><div class="ct"><span class="n">1</span><span data-es="Texto original" data-en="Original text">Texto original</span></div><textarea class="tx" id="inp"></textarea></div>
+<div class="crd"><div class="ct"><span class="n">2</span><span data-es="Herramienta" data-en="Tool">Herramienta</span></div>
+<div class="lang"><span data-es="Traducir a" data-en="Translate to">Traducir a</span><select id="tl"><option>Inglés</option><option>Francés</option></select></div>
+<div class="tiles" id="tiles"><button class="tile" data-t="tr"><i>🌐</i><span data-es="Traducir" data-en="Translate">Traducir</span></button><button class="tile" data-t="re"><i>≡</i><span data-es="Resumir" data-en="Summarize">Resumir</span></button><button class="tile" data-t="co"><i>✓</i><span data-es="Corregir" data-en="Fix">Corregir</span></button><button class="tile" data-t="me"><i>✦</i><span data-es="Mejorar" data-en="Improve">Mejorar</span></button></div></div>
+<div class="crd"><div class="ct"><span class="n">3</span><span data-es="Resultado" data-en="Result">Resultado</span><span style="flex:1"></span><button class="chip on" id="copy" data-es="Copiar" data-en="Copy">Copiar</button></div><div class="out" id="out" aria-live="polite"></div></div>
+<div class="foot"><span id="st">Listo · Ctrl + Shift + Espacio</span><span>v1.0.0</span></div>
+</div></div></div></section>
+
+<section id="como"><div class="reveal"><div class="eyebrow" data-es="Cómo funciona" data-en="How it works">Cómo funciona</div><h2 data-es="Cuatro pasos, cero líos" data-en="Four steps, no fuss">Cuatro pasos, cero líos</h2></div>
+<div class="grid g4">
+<div class="card reveal"><div class="num">1</div><h3 data-es="Copia" data-en="Copy">Copia</h3><p data-es="Selecciona un texto en cualquier programa y cópialo como siempre." data-en="Select text in any app and copy it as usual.">Selecciona un texto en cualquier programa y cópialo como siempre.</p></div>
+<div class="card reveal"><div class="num">2</div><h3 data-es="Pulsa el atajo" data-en="Press the shortcut">Pulsa el atajo</h3><p data-es="Ctrl + Shift + Espacio abre CLIPCAT con tu texto ya pegado." data-en="Ctrl + Shift + Space opens CLIPCAT with your text already pasted.">Ctrl + Shift + Espacio abre CLIPCAT con tu texto ya pegado.</p></div>
+<div class="card reveal"><div class="num">3</div><h3 data-es="Elige herramienta" data-en="Pick a tool">Elige herramienta</h3><p data-es="Traducir, Resumir, Corregir o Mejorar. Un clic." data-en="Translate, Summarize, Fix or Improve. One click.">Traducir, Resumir, Corregir o Mejorar. Un clic.</p></div>
+<div class="card reveal"><div class="num">4</div><h3 data-es="Copia el resultado" data-en="Copy the result">Copia el resultado</h3><p data-es="Un botón y listo para pegar. Todo queda en tu historial local." data-en="One button and it's ready to paste. Everything stays in your local history.">Un botón y listo para pegar. Todo queda en tu historial local.</p></div>
+</div></section>
+
+<section id="accion"><div class="reveal"><div class="eyebrow" data-es="En acción" data-en="In action">En acción</div><h2 data-es="Un día con CLIPCAT" data-en="A day with CLIPCAT">Un día con CLIPCAT</h2></div>
+<div class="film reveal" id="film">
+<div class="stage" id="stage">
+<div class="scene on"><div class="big">✉️</div><h3 data-es="Te llega un correo en inglés" data-en="An email arrives in English">Te llega un correo en inglés</h3><p data-es="Lo copias. No sales de tu programa." data-en="You copy it. You never leave your app.">Lo copias. No sales de tu programa.</p></div>
+<div class="scene"><div class="big"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>␣</kbd></div><h3 data-es="Atajo y listo" data-en="Shortcut, done">Atajo y listo</h3><p data-es="CLIPCAT aparece con el texto ya cargado." data-en="CLIPCAT pops up with your text loaded.">CLIPCAT aparece con el texto ya cargado.</p></div>
+<div class="scene"><div class="big">🌐 → ≡</div><h3 data-es="Traduce y resume" data-en="Translate and summarize">Traduce y resume</h3><p data-es="Dos clics: lo entiendes en segundos." data-en="Two clicks: you get it in seconds.">Dos clics: lo entiendes en segundos.</p></div>
+<div class="scene"><div class="big">✦</div><h3 data-es="Respondes con buen estilo" data-en="Reply with style">Respondes con buen estilo</h3><p data-es="Escribes rápido, pulsas Corregir o Mejorar y pegas." data-en="Write quickly, hit Fix or Improve, paste.">Escribes rápido, pulsas Corregir o Mejorar y pegas.</p></div>
+</div>
+<div class="bartrack"><i id="prog"></i></div>
+<div class="ctrl"><button class="btn s" id="pp" aria-label="Pausar">⏸</button><span id="sc" style="font-size:13px;color:#9AA0BD">1 / 4</span><div class="dots" id="dots"></div></div>
+</div></section>
+
+<section id="funciones"><div class="reveal"><div class="eyebrow" data-es="Funciones" data-en="Features">Funciones</div><h2 data-es="Todo lo que hace, y nada de relleno" data-en="What it does, no filler">Todo lo que hace, y nada de relleno</h2><p class="lead" data-es="Solo lo que existe hoy en la aplicación." data-en="Only what exists today in the app.">Solo lo que existe hoy en la aplicación.</p></div>
+<div class="grid g3">
+<div class="card reveal"><div class="ico">🤖</div><h3 data-es="2 IAs a tu elección" data-en="Your choice of 2 AIs">2 IAs a tu elección</h3><p data-es="ChatGPT (OpenAI) o Gemini (Google), con tu propia clave API." data-en="ChatGPT (OpenAI) or Gemini (Google), with your own API key.">ChatGPT (OpenAI) o Gemini (Google), con tu propia clave API.</p></div>
+<div class="card reveal"><div class="ico">🌍</div><h3 data-es="7 idiomas de traducción" data-en="7 translation languages">7 idiomas de traducción</h3><p data-es="Español, inglés, francés, alemán, italiano, portugués y catalán." data-en="Spanish, English, French, German, Italian, Portuguese and Catalan.">Español, inglés, francés, alemán, italiano, portugués y catalán.</p></div>
+<div class="card reveal"><div class="ico">⌨️</div><h3 data-es="Atajo global y bandeja" data-en="Global hotkey and tray">Atajo global y bandeja</h3><p data-es="Ctrl+Shift+Espacio desde cualquier programa. Al cerrar, queda junto al reloj." data-en="Ctrl+Shift+Space from any app. When closed, it stays by the clock.">Ctrl+Shift+Espacio desde cualquier programa. Al cerrar, queda junto al reloj.</p></div>
+<div class="card reveal"><div class="ico">🔐</div><h3 data-es="Tu clave, bien guardada" data-en="Your key, stored safely">Tu clave, bien guardada</h3><p data-es="Se guarda en el Administrador de credenciales de Windows, nunca en archivos ni en GitHub." data-en="Saved in Windows Credential Manager, never in files or on GitHub.">Se guarda en el Administrador de credenciales de Windows, nunca en archivos ni en GitHub.</p></div>
+<div class="card reveal"><div class="ico">🕘</div><h3 data-es="Historial local" data-en="Local history">Historial local</h3><p data-es="Guardado en una base SQLite en tu PC. Puedes ver, borrar uno o vaciarlo." data-en="Stored in a SQLite database on your PC. View, delete one, or clear it all.">Guardado en una base SQLite en tu PC. Puedes ver, borrar uno o vaciarlo.</p></div>
+<div class="card reveal"><div class="ico">✍️</div><h3 data-es="Instrucciones propias" data-en="Custom instructions">Instrucciones propias</h3><p data-es="Dile a la IA tu tono: cercano, formal, frases cortas…" data-en="Tell the AI your tone: friendly, formal, short sentences…">Dile a la IA tu tono: cercano, formal, frases cortas…</p></div>
+</div></section>
+
+<section id="ia"><div class="reveal"><div class="eyebrow" data-es="Elige tu IA" data-en="Choose your AI">Elige tu IA</div><h2 data-es="Dos caminos, el mismo CLIPCAT" data-en="Two paths, the same CLIPCAT">Dos caminos, el mismo CLIPCAT</h2></div>
+<div class="tbl reveal"><table><thead><tr><th></th><th>ChatGPT</th><th>Gemini</th></tr></thead><tbody>
+<tr><td data-es="Necesita" data-en="Needs">Necesita</td><td data-es="Clave API de OpenAI" data-en="OpenAI API key">Clave API de OpenAI</td><td data-es="Clave API de Google AI Studio" data-en="Google AI Studio API key">Clave API de Google AI Studio</td></tr>
+<tr><td data-es="Tu texto va a" data-en="Your text goes to">Tu texto va a</td><td>OpenAI</td><td>Google</td></tr>
+<tr><td data-es="Coste" data-en="Cost">Coste</td><td data-es="Con saldo en tu cuenta de OpenAI" data-en="Needs credit on your OpenAI account">Con saldo en tu cuenta de OpenAI</td><td data-es="Tiene capa gratuita (según Google)" data-en="Has a free tier (per Google)">Tiene capa gratuita (según Google)</td></tr>
+</tbody></table></div></section>
+
+<section id="instalar"><div class="reveal"><div class="eyebrow" data-es="Instalar" data-en="Install">Instalar</div><h2 data-es="Ponlo en marcha en 2 minutos" data-en="Up and running in 2 minutes">Ponlo en marcha en 2 minutos</h2><p class="lead" data-es="Necesitas Python 3.10 o superior en Windows. Descomprime el ZIP, abre la carpeta en VS Code y, en su terminal, escribe:" data-en="You need Python 3.10+ on Windows. Unzip, open the folder in VS Code and run in its terminal:">Necesitas Python 3.10 o superior en Windows. Descomprime el ZIP, abre la carpeta en VS Code y, en su terminal, escribe:</p></div>
+<div class="codebox reveal"><button class="btn s" id="cp">Copiar</button><pre id="code"><span class="c"># 1. crear entorno</span>
+py -m venv .venv
+<span class="c"># 2. activarlo</span>
+.venv\Scripts\Activate.ps1
+<span class="c"># 3. instalar</span>
+pip install -r requirements.txt
+<span class="c"># 4. abrir CLIPCAT</span>
+python main.py</pre></div></section>
+
+<section id="faq"><div class="reveal"><div class="eyebrow">FAQ</div><h2 data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</h2></div>
+<details><summary data-es="¿Necesito una cuenta o pagar algo?" data-en="Do I need an account or to pay?">¿Necesito una cuenta o pagar algo?</summary><p data-es="CLIPCAT es gratis y de código abierto. Necesitas tu propia clave API de ChatGPT o de Gemini (la de Gemini tiene capa gratuita)." data-en="CLIPCAT is free and open source. Both AIs need your own API key.">CLIPCAT es gratis y de código abierto. Necesitas tu propia clave API de ChatGPT o de Gemini (la de Gemini tiene capa gratuita).</p></details>
+<details><summary data-es="¿Dónde se guarda mi clave?" data-en="Where is my key stored?">¿Dónde se guarda mi clave?</summary><p data-es="En el Administrador de credenciales de Windows, a través de keyring. No se escribe en ningún archivo del proyecto." data-en="In Windows Credential Manager via keyring. It is never written to any project file.">En el Administrador de credenciales de Windows, a través de keyring. No se escribe en ningún archivo del proyecto.</p></details>
+<details><summary data-es="¿Qué pasa con mi texto?" data-en="What happens to my text?">¿Qué pasa con mi texto?</summary><p data-es="Solo se envía a la IA que elijas, y solo cuando pulsas una herramienta. CLIPCAT no tiene telemetría." data-en="It is only sent to the AI you chose, and only when you press a tool. CLIPCAT has no telemetry.">Solo se envía a la IA que elijas, y solo cuando pulsas una herramienta. CLIPCAT no tiene telemetría.</p></details>
+<details><summary data-es="¿Funciona en Mac o Linux?" data-en="Does it work on Mac or Linux?">¿Funciona en Mac o Linux?</summary><p data-es="Ahora mismo está pensado para Windows." data-en="Right now it is built for Windows.">Ahora mismo está pensado para Windows.</p></details>
+<details><summary data-es="¿Por qué se llama CLIPCAT?" data-en="Why the name CLIPCAT?">¿Por qué se llama CLIPCAT?</summary><p data-es="Es un guiño a «copycat» (copión): copias, y el gato se encarga del resto. Antes se llamaba CLIPNOVA." data-en="A wink at “copycat”: you copy, the cat does the rest. It used to be called CLIPNOVA.">Es un guiño a «copycat» (copión): copias, y el gato se encarga del resto. Antes se llamaba CLIPNOVA.</p></details>
+</section>
+
+<section class="final"><div class="reveal"><h2 data-es="Copia. Pulsa. Transforma." data-en="Copy. Press. Transform.">Copia. Pulsa. Transforma.</h2><p class="lead" style="margin:0 auto 24px" data-es="Mira el código, pruébalo y dime qué mejorarías." data-en="Check the code, try it and tell me what to improve.">Mira el código, pruébalo y dime qué mejorarías.</p><a class="btn p" href="https://github.com/aimaarrr/ClipCat" target="_blank" rel="noopener" data-es="Ir al repositorio" data-en="Go to the repository">Ir al repositorio</a></div></section>
+
+<footer><div>Autor: <b>Aimar Canino Almeida</b><small>Python · PySide6 · Poppins &amp; Lato (OFL)</small></div><div class="tools"><a class="btn s" href="https://github.com/aimaarrr" target="_blank" rel="noopener">GitHub</a><a class="btn s" href="https://www.linkedin.com/in/aimar-canino-almeida-09134a31a/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+</main>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var lang='es';
+/* tema */
+var root=document.documentElement;
+$('#theme').onclick=function(){var dark=root.dataset.theme?root.dataset.theme==='dark':!matchMedia('(prefers-color-scheme: light)').matches;root.dataset.theme=dark?'light':'dark';this.textContent=dark?'🌙':'☀'};
+/* demo */
+var S=[
+{es:'Hola, ¿qué tal? Quería confirmar si podemos vernos mañana a las 10 para revisar el presupuesto del proyecto.',en:'Hi, how are you? I wanted to confirm whether we can meet tomorrow at 10 to review the project budget.',
+ tr:{'Inglés':'Hi, how are you? I wanted to confirm whether we can meet tomorrow at 10 to review the project budget.','Francés':'Bonjour, comment ça va ? Je voulais confirmer si nous pouvons nous voir demain à 10 h pour revoir le budget du projet.'},
+ re:'Confirmar reunión mañana a las 10 para revisar el presupuesto.',co:'Sin errores: el texto ya está correcto.',me:'Hola, espero que estés bien. ¿Te vendría bien reunirnos mañana a las 10:00 para revisar juntos el presupuesto del proyecto?'},
+{es:'ola komo estas, nesesito q me mandes el informe antes del biernes porfa',
+ tr:{'Inglés':'Hello, how are you? I need you to send me the report before Friday, please.','Francés':'Bonjour, comment vas-tu ? J’ai besoin que tu m’envoies le rapport avant vendredi, s’il te plaît.'},
+ re:'Pide el informe antes del viernes.',co:'Hola, ¿cómo estás? Necesito que me mandes el informe antes del viernes, por favor.',me:'Hola, ¿cómo estás? Necesito el informe antes del viernes. ¿Podrías enviármelo cuando puedas? ¡Gracias!'},
+{es:'La reunión de ayer sirvió para definir tres prioridades: lanzar la versión móvil en octubre, reducir el tiempo de respuesta del soporte a 24 horas y contratar a dos desarrolladores nuevos antes de fin de año.',
+ tr:{'Inglés':'Yesterday’s meeting set three priorities: launch the mobile version in October, cut support response time to 24 hours, and hire two new developers before year-end.','Francés':'La réunion d’hier a permis de fixer trois priorités : lancer la version mobile en octobre, réduire le délai de réponse du support à 24 heures et recruter deux nouveaux développeurs avant la fin de l’année.'},
+ re:'Prioridades: app móvil en octubre, soporte en 24 h y dos nuevos desarrolladores este año.',co:'Sin errores: el texto ya está correcto.',me:'En la reunión de ayer acordamos tres prioridades: lanzar la versión móvil en octubre, responder al soporte en 24 horas y incorporar a dos desarrolladores antes de que acabe el año.'}];
+var cur=0,tool=null,names=['Reunión','Con erratas','Texto largo'],namesEn=['Meeting','Typos','Long text'];
+var inp=$('#inp'),out=$('#out'),sm=$('#samples');
+function mkSamples(){sm.innerHTML='';S.forEach(function(s,i){var b=document.createElement('button');b.className='chip'+(i===cur?' on':'');b.textContent=(lang==='es'?names:namesEn)[i];b.onclick=function(){cur=i;inp.value=S[i].es;tool=null;mkSamples();clr()};sm.appendChild(b)})}
+function clr(){$$('.tile').forEach(function(t){t.classList.remove('on')});out.textContent=lang==='es'?'Elige una herramienta…':'Pick a tool…';$('#st').textContent=lang==='es'?'Listo · Ctrl + Shift + Espacio':'Ready · Ctrl + Shift + Space'}
+function run(){
+  var s=S[cur];
+  if(inp.value.trim()!==s.es.trim()){out.textContent=lang==='es'?'La demo solo funciona con los textos de ejemplo. La app real procesa cualquier texto con tu IA.':'The demo only works with the sample texts. The real app handles any text with your AI.';return}
+  var r=tool==='tr'?s.tr[$('#tl').value]:s[tool];out.textContent='';var i=0;
+  $('#st').textContent=lang==='es'?'Procesando…':'Working…';
+  clearInterval(run.t);run.t=setInterval(function(){i+=3;out.textContent=r.slice(0,i);if(i>=r.length){clearInterval(run.t);out.textContent=r;$('#st').textContent=lang==='es'?'Hecho (ejemplo)':'Done (example)'}},18)}
+$$('.tile').forEach(function(t){t.onclick=function(){tool=t.dataset.t;$$('.tile').forEach(function(x){x.classList.remove('on')});t.classList.add('on');run()}});
+$('#tl').onchange=function(){if(tool==='tr')run()};
+$('#copy').onclick=function(){var b=this,t=out.textContent;try{navigator.clipboard.writeText(t)}catch(e){}b.textContent=lang==='es'?'¡Copiado!':'Copied!';setTimeout(function(){b.textContent=lang==='es'?'Copiar':'Copy'},1200)};
+inp.value=S[0].es;mkSamples();clr();
+/* storyboard */
+var sc=$$('#stage .scene'),dots=$('#dots'),idx=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=Date.now(),D=4500;
+sc.forEach(function(_,i){var d=document.createElement('button');d.className='dot'+(i?'':' on');d.setAttribute('aria-label','Escena '+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
+function go(i){idx=i;t0=Date.now();sc.forEach(function(s,j){s.classList.toggle('on',j===i)});$$('.dot').forEach(function(d,j){d.classList.toggle('on',j===i)});$('#sc').textContent=(i+1)+' / '+sc.length}
+$('#pp').textContent=playing?'⏸':'▶';
+$('#pp').onclick=function(){playing=!playing;t0=Date.now();this.textContent=playing?'⏸':'▶'};
+setInterval(function(){if(!playing){return}var p=(Date.now()-t0)/D;$('#prog').style.width=Math.min(100,p*100)+'%';if(p>=1)go((idx+1)%sc.length)},100);
+/* copiar comandos */
+$('#cp').onclick=function(){var b=this;try{navigator.clipboard.writeText($('#code').textContent)}catch(e){}b.textContent=lang==='es'?'¡Copiado!':'Copied!';setTimeout(function(){b.textContent=lang==='es'?'Copiar':'Copy'},1200)};
+/* idioma */
+var els=$$('[data-es]');
+$('#lang').onclick=function(){lang=lang==='es'?'en':'es';document.documentElement.lang=lang;els.forEach(function(e){e.innerHTML=e.dataset[lang]});this.textContent=lang==='es'?'EN':'ES';$('#cp').textContent=lang==='es'?'Copiar':'Copy';mkSamples();inp.value=S[cur].es;clr()};
+/* aparición */
+var rv=$$('.reveal');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}else{rv.forEach(function(e){e.classList.add('in')})}
+})();
+</script>
+
+</body>
+</html>
