@@ -21,9 +21,9 @@ DISABLED = "#5E637F"
 ACCENT = "#7C5CFF"
 ACCENT_HOVER = "#9277FF"
 ACCENT_PRESSED = "#6A47F0"
-ACCENT_TEXT = "#B9A6FF"     # naranja para texto sobre fondo oscuro
-ACCENT_SOFT = "#1E1A3A"     # fondo naranja muy suave
-INK = "#FFFFFF"             # texto oscuro sobre naranja
+ACCENT_TEXT = "#B9A6FF"     # morado claro para texto sobre fondo oscuro
+ACCENT_SOFT = "#1E1A3A"     # fondo morado muy suave
+INK = "#FFFFFF"             # texto sobre el color de acento
 
 # icono de cada herramienta: (símbolo, fondo suave) — todas en la misma familia
 TONES = {name: (ACCENT_TEXT, ACCENT_SOFT) for name in ("translate", "summarize", "correct", "improve", "reply", "explain", "shorten", "extract")}

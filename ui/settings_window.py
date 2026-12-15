@@ -204,7 +204,7 @@ class SettingsWindow(QDialog):
         language.addItem("Español")
         language.setEnabled(False)
         theme = QComboBox()
-        theme.addItem("Negro y naranja")
+        theme.addItem("Negro y morado")
         theme.setEnabled(False)
         self.target_language = QComboBox()
         self.target_language.addItems(TARGET_LANGUAGES)

@@ -195,7 +195,7 @@ class CatBubble(QWidget):
             button = QPushButton(name)
             button.setCursor(Qt.PointingHandCursor)
             if i > 0:
-                button.setObjectName("ghost")  # la primera es la recomendada (naranja)
+                button.setObjectName("ghost")  # la primera es la recomendada (morada)
             button.clicked.connect(lambda _=False, n=name: (self.hide(), on_action(n)))
             self.row.addWidget(button, i // 2, i % 2)
             self.buttons.append(button)
