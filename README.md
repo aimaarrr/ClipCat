@@ -8,13 +8,33 @@
 
 > Estado: versión de desarrollo. Todo lo que aparece en la interfaz funciona; lo que aún no existe está marcado como «próximamente».
 
+## Así funciona
+
+> Los resultados de estas animaciones son **ejemplos escritos a mano** para explicar el uso, no respuestas en vivo de una IA. La ventana, el gato y los menús sí son los reales de la aplicación.
+
+### 1 · Copias un texto y el gato te ayuda
+Copias un texto con `Ctrl + C` en cualquier programa. El gatito de la esquina da un saltito y te ofrece las herramientas que mejor le van a ese texto (aquí, un correo en inglés: **Traducir**, Resumir, Explicar, Responder). Un clic y CLIPCAT se abre con el texto cargado y te da el resultado, listo para copiar.
+
+![Copiar un texto y traducirlo con el gato](assets/01-traducir-con-el-gato.gif)
+
+### 2 · Ocho herramientas, ordenadas por lo que quieres conseguir
+- **Entender**: Traducir (7 idiomas), Resumir, Explicar (con palabras sencillas), Extraer (fechas, nombres, teléfonos, importes y tareas).
+- **Escribir mejor**: Corregir, Mejorar, Acortar, Responder (redacta la respuesta a un mensaje).
+
+![Las 8 herramientas de CLIPCAT](assets/02-las-8-herramientas.gif)
+
+### 3 · Ajustes: tu IA, tu clave, tus reglas
+Eliges **ChatGPT** o **Gemini**, pegas tu clave (se guarda en el almacén de credenciales de Windows, nunca en un archivo) y pulsas «Guardar y probar conexión». Desde aquí también activas o apagas el gato, ves tu historial local y consultas los datos del autor.
+
+![Ajustes de CLIPCAT](assets/03-ajustes.gif)
+
 ## Qué hace hoy
 
 - **El gato vivo**: detecta lo que copias y te ofrece la herramienta adecuada en un globo.
 - Gatito flotante en la esquina de la pantalla: un clic abre CLIPCAT con el texto copiado (opcional, en Ajustes).
-- Ventana vertical fija y compacta (400 × 610, se adapta a pantallas bajas). Mientras está abierta aparece en la barra de tareas; al cerrarla **desaparece de la barra y se queda junto al reloj** (bandeja del sistema).
+- Ventana vertical fija y compacta (400 × 640, se adapta a pantallas bajas). Mientras está abierta aparece en la barra de tareas; al cerrarla **desaparece de la barra y se queda junto al reloj** (bandeja del sistema).
 - Atajo global `Ctrl + Shift + Space`: abre CLIPCAT con el texto que acabas de copiar.
-- 8 herramientas: Traducir (7 idiomas), Resumir, Corregir, Mejorar y, en «Más»: Responder, Explicar, Acortar, Extraer.
+- 8 herramientas en dos grupos: *Entender* (Traducir en 7 idiomas, Resumir, Explicar, Extraer) y *Escribir mejor* (Corregir, Mejorar, Acortar, Responder).
 - 2 proveedores de IA, cada uno en su propio módulo: **ChatGPT (OpenAI)** y **Gemini (Google)**.
 - Claves API guardadas en el almacén de credenciales de Windows (nunca en archivos).
 - Botón «Guardar y probar conexión» con mensajes de error comprensibles.
@@ -24,7 +44,7 @@
 
 ## Próximamente (visible en Ajustes, desactivado)
 
-Idioma de la interfaz · temas · atajo configurable · agitar el ratón · iniciar con Windows · ocultar el icono de la bandeja.
+Idioma de la interfaz · temas · atajo configurable · iniciar con Windows · ocultar el icono de la bandeja.
 
 ## Instalación (Windows 10/11, Python 3.10 o superior)
 
